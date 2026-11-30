@@ -13,6 +13,15 @@ mapUrl: 'https://www.google.com/maps/search/?api=1&query=Carrer+de+la+Legalitat+
 ticketPriceLabels:
     - 'Anticipadas · 10,24 €'
     - 'En Taquilla · 12 €'
+schedule:
+    - title: 'Puertas'
+      time: '18:30'
+    - title: 'Edu Pons'
+      time: '19:00–19:45'
+    - title: 'Les Halles'
+      time: '20:00–20:45'
+    - title: 'Final del concierto'
+      time: '21:00'
 bands:
     - name: 'Les Halles'
       label: 'Stroom, Not Not Fun, Constellation Tatsu'
