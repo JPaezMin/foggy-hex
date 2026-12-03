@@ -12,6 +12,11 @@ const { data: pastEvents, error: pastEventsError } = await useAsyncData('past-ev
     queryCollection('past').order('date', 'DESC').all()
 )
 
+// The homepage links only some shows, so link crawling alone would miss detail pages.
+if (import.meta.server) {
+    prerenderRoutes((shows.value ?? []).map((show) => '/events/' + show.slug))
+}
+
 const programmeError = showsError.value || pastEventsError.value
 if (programmeError) {
     throw createError({

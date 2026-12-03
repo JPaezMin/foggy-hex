@@ -19,7 +19,7 @@ function Run-Git {
 
 function Run-Robocopy {
   param([string]$Source, [string]$Destination)
-  robocopy $Source $Destination /MIR /XD .git node_modules .nuxt .output .data /XF .cpanel.yml /NFL /NDL /NJH /NJS /NP
+  robocopy $Source $Destination /MIR /XD .git node_modules .nuxt .output .data dist /XF .cpanel.yml /NFL /NDL /NJH /NJS /NP
   if ($LASTEXITCODE -gt 7) {
     throw "robocopy failed with exit code $LASTEXITCODE"
   }

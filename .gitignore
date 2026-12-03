@@ -21,23 +21,23 @@ logs
 .env.*
 !.env.example
 
-# Generated build artifacts
+# Generated build artifacts (anchored to the root so source folders stay tracked)
 .data/
-_payload.json
-200.html
-404.html
-dist
-index.html
-_nuxt/
-__nuxt_content/
-about/
-css/
-dj/
-events/
-favicons/
-fonts/
+/_payload.json
+/200.html
+/404.html
+/dist
+/index.html
+/_nuxt/
+/__nuxt_content/
+/about/
+/css/
+/dj/
+/events/
+/favicons/
+/fonts/
 /images/
-spaces/
+/spaces/
 
 # Nitro generated metadata
 /nitro.json
