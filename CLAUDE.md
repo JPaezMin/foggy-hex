@@ -25,7 +25,8 @@ There are no tests (Vitest is deliberately deferred). Verification is lint + typ
 - Ask for explicit authorization before commits, pushes, PRs or production deploys.
 - Check for existing local changes before editing; never overwrite them.
 - Work only in this checkout; do not create duplicate copies of the repository.
-- Do not verify the production site in a browser unless asked.
+- Never run browser checks, on localhost, local builds or production: no built-in browser, Chrome, headless browser or screenshot scripts. The user does all browser checks manually.
+- Follow-up changes to design, layout and other visual behaviour are requested manually by the user when needed; don't make unrequested ones.
 
 ## Branches and deployment
 
