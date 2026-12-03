@@ -1,13 +1,13 @@
 <template>
     <article
-        class="bg-white title-box p-4 grid items-center gap-[var(--fh-space-2)] relative event-card"
+        class="bg-white/40 title-box p-4 grid items-center gap-[var(--fh-space-2)] relative event-card"
     >
         <!-- Image -->
         <div class="w-full aspect-[4/3] sm:aspect-square overflow-hidden relative">
             <img
                 :src="event.image"
                 :alt="event.title"
-                class="w-full h-full object-cover object-[50%_63%] transition duration-300"
+                class="w-full h-full object-cover object-[50%_63%]"
             >
         </div>
 
@@ -32,7 +32,7 @@
 
             <!-- Subtitle (date + venue, fixed height) -->
             <p class="event-meta font-sans text-text/70">
-                <time :datetime="event.date">{{ formattedDate }}</time>
+                <time :datetime="event.date" class="event-date font-heading text-text">{{ formattedDate }}</time>
                 <span v-if="timing">{{ timing.timeLabel }} <time :datetime="timing.time">{{ timing.time }}</time></span>
                 <span class="text-text/35">/</span>
                 <a
@@ -55,13 +55,13 @@
             <a
                 v-if="event.ticketUrl"
                 :href="event.ticketUrl" target="_blank" rel="noopener noreferrer"
-                class="inline-flex self-start mt-4 px-5 py-2 border-2 border-text text-text font-sans text-sm hover:bg-text hover:!text-background transition"
+                class="inline-flex self-start items-center min-h-11 mt-4 border-2 border-text px-4 hover:bg-text hover:!text-background"
             >
                 Entradas
             </a>
             <span
                 v-else
-                class="inline-flex self-start mt-4 px-5 py-2 border-2 border-text/30 text-text/55 font-sans text-sm"
+                class="inline-flex self-start items-center min-h-11 mt-4 text-text/70 font-sans text-sm"
             >
                 Entradas próximamente
             </span>
@@ -106,6 +106,29 @@ const titleSupport = computed(() => {
     width: 100%;
     max-width: 48rem;
     margin-inline: auto;
+    border-color: rgb(0 0 0 / 0.2);
+    transition: border-color 200ms ease;
+}
+
+.event-card:focus-within {
+    border-color: #000;
+}
+
+@media (hover: hover) {
+    .event-card:hover {
+        border-color: #000;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-card {
+        transition: none;
+    }
+}
+
+.event-date {
+    letter-spacing: -0.025em;
+    white-space: nowrap;
 }
 
 @media (min-width: 42rem) {
