@@ -67,7 +67,7 @@ try {
     Run-Git status --porcelain |
       Where-Object { $_.StartsWith("?? ") } |
       ForEach-Object { $_.Substring(3) } |
-      Where-Object { $_ -notmatch "^(\.nuxt|\.output|node_modules|\.data)(/|\\|$)" }
+      Where-Object { $_ -notmatch "^(\.nuxt|\.output|node_modules|\.data|dist)(/|\\|$)" }
   )
   if ($untrackedFiles.Count -gt 0) {
     & git add -- @untrackedFiles
