@@ -152,4 +152,12 @@ After committing and pushing approved source changes, run:
 npm run deploy:static -- -Message "Deploy approved changes"
 ~~~
 
-The publishing script requires a clean main matching origin/main and a local deploy branch containing origin/deploy. It fetches both remote branches before building, updates deploy, and pushes even when the generated files are unchanged, allowing an earlier failed push to be retried. It then returns to main; a failed return is reported as an error. If copying or committing fails, inspect git status before retrying; the script does not discard unfinished changes. cPanel must pull that branch and deploy its HEAD commit to update the public website.
+The publishing script requires a clean main matching origin/main and a local deploy branch containing origin/deploy. It fetches both remote branches before building, updates deploy, and pushes even when the generated files are unchanged, allowing an earlier failed push to be retried. It then returns to main; a failed return is reported as an error. If copying or committing fails, inspect git status before retrying; the script does not discard unfinished changes.
+
+After pushing, the script asks cPanel to update that branch and deploy its HEAD commit, then waits for the result. This needs a cPanel API token (cPanel, Security, Manage API Tokens) saved in a Windows user environment variable. Run this once in PowerShell and paste the token when prompted:
+
+~~~powershell
+[Environment]::SetEnvironmentVariable('CPANEL_API_TOKEN', (Read-Host 'cPanel API token'), 'User')
+~~~
+
+CPANEL_USER and CPANEL_HOST override the defaults, foggyhex and foggyhexbcn.com. Test the connection without deploying with npm run deploy:check. Without a token the script still publishes the deploy branch, and cPanel must be updated manually. The token grants broad access to the hosting account: never commit or share it.

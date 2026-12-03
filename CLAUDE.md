@@ -31,7 +31,7 @@ There are no tests (Vitest is deliberately deferred). Verification is lint + typ
 
 `main` is source; `deploy` is generated static output and is never edited by hand. cPanel pulls `deploy` and rsyncs it with `--delete` into `public_html` ([.cpanel.yml](.cpanel.yml)).
 
-Deploy with `npm run deploy:static -- -Message "Deploy <description>"` ([scripts/publish-static.ps1](scripts/publish-static.ps1)). It requires a clean `main` (untracked files count) that matches `origin/main`, and a local `deploy` containing `origin/deploy`.
+Deploy with `npm run deploy:static -- -Message "Deploy <description>"` ([scripts/publish-static.ps1](scripts/publish-static.ps1)). It pushes `deploy`, then [scripts/cpanel-deploy.ps1](scripts/cpanel-deploy.ps1) updates and deploys it through the cPanel API when the `CPANEL_API_TOKEN` user environment variable is set (`npm run deploy:check` is the read-only test; never print the token). The server runs the `.cpanel.yml` on `deploy`, which differs from the copy on `main`; publishing never overwrites it. It requires a clean `main` (untracked files count) that matches `origin/main`, and a local `deploy` containing `origin/deploy`.
 
 Build-output patterns in `.gitignore` are anchored with a leading `/`; keep new ones anchored so they don't hide source folders such as `app/pages/events/`.
 

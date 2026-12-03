@@ -103,3 +103,12 @@ finally {
     }
   }
 }
+
+# Reached only when publishing succeeded, with main (and this script folder) checked out again.
+$token = $env:CPANEL_API_TOKEN
+if (-not $token) { $token = [Environment]::GetEnvironmentVariable("CPANEL_API_TOKEN", "User") }
+if ($token) {
+  & (Join-Path $PSScriptRoot "cpanel-deploy.ps1")
+} else {
+  Write-Warning "CPANEL_API_TOKEN is not set: update and deploy the 'deploy' branch in cPanel manually."
+}

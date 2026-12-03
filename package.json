@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "deploy": "npm run deploy:static",
     "deploy:static": "powershell -ExecutionPolicy Bypass -File ./scripts/publish-static.ps1",
+    "deploy:check": "powershell -ExecutionPolicy Bypass -File ./scripts/cpanel-deploy.ps1 -CheckOnly",
     "preview": "serve .output/public --listen tcp://127.0.0.1:4320 --no-clipboard --no-port-switching",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
