@@ -44,6 +44,16 @@ try {
     throw "main must match origin/main before publishing. Synchronize approved source changes first."
   }
 
+  # The deploy branch has no .gitignore. Local excludes apply to every branch,
+  # so Git and editors don't report local folders as new files while it is checked out.
+  $excludeFile = Run-Git rev-parse --git-path info/exclude
+  New-Item -ItemType Directory -Force -Path (Split-Path $excludeFile) | Out-Null
+  $existing = if (Test-Path -LiteralPath $excludeFile) { @(Get-Content -LiteralPath $excludeFile) } else { @() }
+  $missing = @("node_modules/", ".nuxt/", ".output/", ".data/", "/dist" | Where-Object { $existing -notcontains $_ })
+  if ($missing.Count -gt 0) {
+    [IO.File]::AppendAllText((Resolve-Path -LiteralPath (Split-Path $excludeFile)).Path + "\exclude", "`n" + ($missing -join "`n") + "`n")
+  }
+
   Run-Git merge-base --is-ancestor origin/deploy deploy
 
   npm run generate
