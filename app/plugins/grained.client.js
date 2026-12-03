@@ -15,12 +15,6 @@ export default defineNuxtPlugin(() => {
             elementId = element.id
         }
 
-        if (element.style.position !== 'absolute') {
-            element.style.position = 'relative'
-        }
-        // Clip the grain without making the page wrapper scrollable.
-        element.style.overflow = 'clip'
-
         const prefixes = ['', '-moz-', '-o-animation-', '-webkit-', '-ms-']
 
         const options = {
@@ -33,27 +27,34 @@ export default defineNuxtPlugin(() => {
             grainHeight: 1,
             grainChaos: 0.5,
             grainSpeed: 20,
+            touchGrainOpacity: 0.05,
             ...opt,
         }
+
+        // Phones and tablets get a finer, fainter, still grain.
+        const desktopPointer = '(hover: hover) and (pointer: fine)'
+        const isTouch = !window.matchMedia(desktopPointer).matches
+        const scale = isTouch ? Math.min(Math.round(window.devicePixelRatio) || 1, 3) : 1
+        const opacity = isTouch ? options.touchGrainOpacity : options.grainOpacity
 
         const generateNoise = () => {
             const canvas = doc.createElement('canvas')
             const ctx = canvas.getContext('2d')
-            canvas.width = options.patternWidth
-            canvas.height = options.patternHeight
+            canvas.width = options.patternWidth * scale
+            canvas.height = options.patternHeight * scale
 
             for (
                 let w = 0;
-                w < options.patternWidth;
+                w < canvas.width;
                 w += options.grainDensity
             ) {
                 for (
                     let h = 0;
-                    h < options.patternHeight;
+                    h < canvas.height;
                     h += options.grainDensity
                 ) {
                     const rgb = (Math.random() * 256) | 0
-                    ctx.fillStyle = `rgba(${rgb},${rgb},${rgb},${options.grainOpacity})`
+                    ctx.fillStyle = `rgba(${rgb},${rgb},${rgb},${opacity})`
                     ctx.fillRect(w, h, options.grainWidth, options.grainHeight)
                 }
             }
@@ -67,7 +68,7 @@ export default defineNuxtPlugin(() => {
             '10%:-25%,0%',
             '20%:-30%,10%',
             '30%:-30%,30%',
-            '40%::-20%,20%',
+            '40%:-20%,20%',
             '50%:-15%,10%',
             '60%:-20%,20%',
             '70%:-5%,20%',
@@ -102,18 +103,28 @@ export default defineNuxtPlugin(() => {
         style.id = `grained-animation-${elementId}`
         doc.body.appendChild(style)
 
-        let rule = `background-image:url(${noise});position:absolute;content:"";height:300%;width:300%;left:-100%;top:-100%;`
-        if (options.animate) {
-            prefixes.forEach((pre) => {
-                rule += `${pre}animation-name:grained;`
-                rule += `${pre}animation-iteration-count:infinite;`
-                rule += `${pre}animation-duration:${options.grainChaos}s;`
-                rule += `${pre}animation-timing-function:steps(${options.grainSpeed},end);`
-            })
-        }
-
         const selectorElement = `#${elementId}::before`
-        style.sheet.insertRule(`${selectorElement}{${rule}}`)
+
+        // A screen-sized layer: covering the whole page made it huge on long mobile pages.
+        // The tile is drawn at device resolution and sized back to CSS pixels.
+        style.sheet.insertRule(
+            `${selectorElement}{content:"";position:fixed;inset:0;background-image:url(${noise});background-size:${options.patternWidth}px ${options.patternHeight}px;}`
+        )
+
+        if (!options.animate) return
+
+        // The layer is oversized only while it moves, so the edges never show.
+        let rule = 'height:300%;width:300%;left:-100%;top:-100%;'
+        prefixes.forEach((pre) => {
+            rule += `${pre}animation-name:grained;`
+            rule += `${pre}animation-iteration-count:infinite;`
+            rule += `${pre}animation-duration:${options.grainChaos}s;`
+            rule += `${pre}animation-timing-function:steps(${options.grainSpeed},end);`
+        })
+        style.sheet.insertRule(
+            `@media ${desktopPointer} and (prefers-reduced-motion: no-preference){${selectorElement}{${rule}}}`,
+            style.sheet.cssRules.length
+        )
     }
 
     return {

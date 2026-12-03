@@ -1,7 +1,7 @@
 /* Grain overlay fix */
 #sections::before {
   pointer-events: none; /* don’t block clicks */
-  z-index: 1;           /* push behind content */
+  z-index: -1;          /* paint behind all content, over the page background */
 }
 
 .page-section > .content-wrapper {
