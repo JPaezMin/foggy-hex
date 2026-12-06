@@ -1,7 +1,7 @@
 ---
 slug: 'l-jacobs'
-image: "/images/shows/future/l-jacobs-nana-vaneessen.jpg"
-listingTitle: "L. Jacobs (blickwinkel / BE)"
+image: '/images/shows/future/l-jacobs-nana-vaneessen.jpg'
+listingTitle: 'L. Jacobs (blickwinkel / BE) + Ramon Casamajó (Rotten / Trash / BCN)'
 title: 'L. Jacobs'
 date: '30/01/27'
 time: '20:15'
@@ -18,11 +18,21 @@ bands:
       image: '/images/shows/future/l-jacobs-nana-vaneessen.jpg'
       imageCredit: 'Foto: Nana Vaneessen'
       description: |
-        <p>Con L. Jacobs siempre parece estar pasando algo por debajo de la superficie. Una melodía que asoma y desaparece, un ritmo que entra ligeramente torcido, una textura que podría romperse en cualquier momento y que, de algún modo, termina sosteniendo todo su rompecabezas sónico.</p>
+          <p>Con L. Jacobs siempre parece estar pasando algo por debajo de la superficie. Una melodía que asoma y desaparece, un ritmo que entra ligeramente torcido, una textura que podría romperse en cualquier momento y que, de algún modo, termina sosteniendo todo su rompecabezas sónico.</p>
 
-        <p>Detrás del proyecto está el músico belga Lennert Jacobs, alguien acostumbrado a moverse entre escenas bastante distintas sin hacer demasiado caso a las fronteras entre unas y otras. Ha pasado por el jazz experimental, la improvisación y bandas tan difíciles de clasificar como The Germans, y todo eso aparece en su música de una forma bastante natural: no como una suma de influencias, sino como una manera de escuchar y de dejar que las ideas se contaminen entre sí.</p>
+          <p>Detrás del proyecto está el músico belga Lennert Jacobs, alguien acostumbrado a moverse entre escenas bastante distintas sin hacer demasiado caso a las fronteras entre unas y otras. Ha pasado por el jazz experimental, la improvisación y bandas tan difíciles de clasificar como The Germans, y todo eso aparece en su música de una forma bastante natural: no como una suma de influencias, sino como una manera de escuchar y de dejar que las ideas se contaminen entre sí.</p>
 
-        <p>En <em>Behind The Great Curve</em>, producido por Milan W. y publicado por blickwinkel, esa forma de trabajar aparece con especial claridad. Hay electrónica, sí, pero también algo casi físico en cómo las piezas se deforman y vuelven a encontrar su lugar. Ritmos que parecen llegar un poco tarde, pequeños destellos de pop oblicuo, capas digitales que se abren y se cierran. Todo esto producido con esa extraña facilidad que tienen algunos músicos para hacer que algo complejo parezca simplemente “divertido” de escuchar.</p>
+          <p>En <em>Behind The Great Curve</em>, producido por Milan W. y publicado por blickwinkel, esa forma de trabajar aparece con especial claridad. Hay electrónica, sí, pero también algo casi físico en cómo las piezas se deforman y vuelven a encontrar su lugar. Ritmos que parecen llegar un poco tarde, pequeños destellos de pop oblicuo, capas digitales que se abren y se cierran. Todo esto producido con esa extraña facilidad que tienen algunos músicos para hacer que algo complejo parezca simplemente “divertido” de escuchar.</p>
 
-        <p>Puede que en la música de Jacobs encuentres puntos en común con Kirk Barley, Woo, Dominique Dumont, Milan W. o con esa escena belga donde club, pop raro y experimentación llevan años compartiendo mesa sin necesidad de ponerse etiquetas. Son todas estas referencias útiles para orientarse, pero no explican del todo una música que prefiere avanzar por intuición, desviarse un poco y encontrar algo extraño e interesante en el camino.</p>
+          <p>Puede que en la música de Jacobs encuentres puntos en común con Kirk Barley, Woo, Dominique Dumont, Milan W. o con esa escena belga donde club, pop raro y experimentación llevan años compartiendo mesa sin necesidad de ponerse etiquetas. Son todas estas referencias útiles para orientarse, pero no explican del todo una música que prefiere avanzar por intuición, desviarse un poco y encontrar algo extraño e interesante en el camino.</p>
+    - name: 'Ramon Casamajó'
+      label: 'Rotten / Trash'
+      country: 'BCN'
+      bandcamp: 'https://rottentrash.bandcamp.com/album/disorder'
+      image: '/images/shows/future/ramon-casamajo-jep-jorba.jpg'
+      imageCredit: 'Foto: Jep Jorba'
+      description: |
+          <p>Ramon Casamajó es un músico catalán con una larga trayectoria en la escena underground de Barcelona, donde fundó el sello independiente Call It Anything y participa activamente en TOPLAP, el colectivo local de live coding. Desde ambos frentes -la edición autogestionada y la programación de sonido en tiempo real- su trabajo explora los cruces entre la improvisación, la electrónica y la música experimental.</p>
+
+          <p>Tras debutar en cinta con el sello lisboeta Rotten / Trash bajo el alias de  QBRNTHSS, Casamajó presentará esta noche su nuevo proyecto en solitario, esta vez bajo su propio nombre. Aquí Ramon se adentra en un terreno más abierto y atmosférico, cediendo el protagonismo a texturas y drones en constante mutación. Con la electrónica como base e intervenciones muy medidas de instrumentos de viento, su directo construye piezas hipnóticas que avanzan sin prisa y sostienen la tensión entre la calma y una saturación siempre a punto de desbordarse.</p>
 ---
