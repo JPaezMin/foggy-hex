@@ -1,6 +1,7 @@
 ---
 slug: 'l-jacobs'
 image: '/images/shows/future/l-jacobs-nana-vaneessen.jpg'
+featuredPoster: '/images/shows/future/l-jacobs-poster.jpg'
 listingTitle: 'L. Jacobs (blickwinkel / BE) + Ramon Casamajó (Rotten / Trash / BCN)'
 title: 'L. Jacobs'
 date: '30/01/27'
