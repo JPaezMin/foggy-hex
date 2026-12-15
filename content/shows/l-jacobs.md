@@ -13,6 +13,13 @@ ticketPriceLabels:
     - 'Early bird · 10,75€ (hasta 30/12/26)'
     - 'Anticipadas · 12€'
     - 'En Taquilla · 15€'
+schedule:
+    - title: 'Puertas'
+      time: '20:15'
+    - title: 'Ramon Casamajó - Live'
+      time: '21:00 - 21:45'
+    - title: 'L.Jacobs - Live'
+      time: '22:00 - 22:45'
 bands:
     - name: 'L. Jacobs'
       label: 'blickwinkel'
