@@ -8,9 +8,11 @@ date: '30/01/27'
 time: '20:15'
 timeLabel: 'Puertas'
 venue: 'Sinestesia'
+ticketUrl: 'https://entradium.rfevb.com/en/events/l-jacobs-blickwinkel-be-ramon-casamajo-rotten-trash-bcn'
 ticketPriceLabels:
-    - 'Anticipadas · 10,24 €'
-    - 'En Taquilla · 12 €'
+    - 'Early bird · 10,75€ (hasta 30/12/26)'
+    - 'Anticipadas · 12€'
+    - 'En Taquilla · 15€'
 bands:
     - name: 'L. Jacobs'
       label: 'blickwinkel'
